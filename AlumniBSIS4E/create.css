@@ -1,0 +1,192 @@
+
+
+:root{
+  --green:#175515;
+  --green2:#038014;
+  --ink:#102015;
+  --muted: rgba(16,32,21,0.65);
+  --line: rgba(23,85,21,0.14);
+  --paper:#f7f4ec;
+  --panel: rgba(255,255,255,0.88);
+  --shadow: 0 18px 45px rgba(0,0,0,0.12);
+  --shadow-soft: 0 10px 25px rgba(0,0,0,0.10);
+}
+
+/* wrapper */
+.create-account-container{
+  min-height: calc(100vh - 160px);
+  padding: 38px 16px 55px;
+  background: var(--paper);
+  display:flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  position: relative;
+  overflow:hidden;
+}
+
+/* background accents */
+.create-account-container::before{
+  content:"";
+  position:absolute;
+  inset:-90px;
+  background:
+    radial-gradient(900px 520px at 12% 10%, rgba(23,85,21,0.12), transparent 60%),
+    radial-gradient(820px 520px at 92% 15%, rgba(200,168,93,0.12), transparent 60%),
+    repeating-linear-gradient(45deg, rgba(0,0,0,0.010) 0px, rgba(0,0,0,0.010) 2px, transparent 2px, transparent 12px);
+  pointer-events:none;
+}
+
+/* page title */
+.create-account-container h2{
+  margin: 0 0 16px;
+  font-size: 22px;
+  font-weight: 1000;
+  letter-spacing: 0.5px;
+  color: var(--ink);
+  position: relative;
+  z-index: 1;
+  text-align:center;
+}
+
+/* card */
+.create-box{
+  width: min(820px, 100%);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  padding: 22px 20px 18px;
+  position: relative;
+  z-index: 1;
+  backdrop-filter: blur(6px);
+}
+
+/* form layout - 2 columns on desktop */
+#create-form{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 14px;
+}
+
+/* each field */
+.form-group{
+  display:flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.form-group label{
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: .35px;
+  color: rgba(16,32,21,0.78);
+  text-transform: uppercase;
+}
+
+/* inputs/selects */
+.form-group input,
+.form-group select{
+  width: 100%;
+  padding: 12.5px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(23,85,21,0.18);
+  background: rgba(255,255,255,0.95);
+  outline: none;
+  font-size: 14px;
+  color: var(--ink);
+  transition: box-shadow .18s ease, border-color .18s ease, transform .18s ease;
+}
+
+.form-group input::placeholder{
+  color: rgba(16,32,21,0.45);
+}
+
+.form-group input:focus,
+.form-group select:focus{
+  border-color: rgba(3,128,20,0.55);
+  box-shadow: 0 0 0 4px rgba(3,128,20,0.12);
+  transform: translateY(-1px);
+}
+
+/* make some important fields full width if you want
+   (keeps your HTML unchanged; this is optional but nice)
+*/
+#acc_email{
+  grid-column: 1 / -1;
+}
+
+/* Buttons row full width */
+.form-buttons{
+  grid-column: 1 / -1;
+  display:flex;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+/* buttons base */
+.form-buttons .btn{
+  flex: 1;
+  padding: 12.5px 14px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  font-weight: 1000;
+  font-size: 13px;
+  letter-spacing: .4px;
+  transition: transform .18s ease, filter .18s ease, box-shadow .18s ease;
+}
+
+/* register button */
+.form-buttons .btn.create{
+  background: var(--green2);
+  color: #fff;
+  box-shadow: 0 14px 26px rgba(3,128,20,0.18);
+}
+
+.form-buttons .btn.create:hover{
+  transform: translateY(-1px);
+  filter: brightness(1.04);
+}
+
+/* cancel button */
+.form-buttons .btn.cancel{
+  background: rgba(23,85,21,0.10);
+  color: var(--green);
+  border: 1px solid rgba(23,85,21,0.22);
+}
+
+.form-buttons .btn.cancel:hover{
+  transform: translateY(-1px);
+  filter: brightness(1.02);
+}
+
+/* Datalist inputs look consistent */
+input[list]{
+  appearance: none;
+}
+
+/* MOBILE: switch to 1 column */
+@media (max-width: 720px){
+  .create-box{
+    padding: 18px 14px 14px;
+    border-radius: 16px;
+  }
+
+  #create-form{
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  #acc_email{
+    grid-column: auto;
+  }
+
+  .form-buttons{
+    flex-direction: column;
+  }
+
+  .form-buttons .btn{
+    width: 100%;
+  }
+}

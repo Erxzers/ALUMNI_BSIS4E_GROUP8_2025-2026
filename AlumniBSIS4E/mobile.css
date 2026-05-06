@@ -1,0 +1,340 @@
+@media (max-width: 900px){
+
+  html,
+  body{
+    overflow-x: hidden !important;
+  }
+
+  #main-header{
+    width: 100% !important;
+    position: sticky;
+    top: 0;
+    z-index: 9999;
+    overflow: visible !important;
+  }
+
+  .header-content{
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    width: 100% !important;
+    gap: 12px;
+    padding: 12px 0 !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+    overflow: visible !important;
+  }
+
+  .left-header-group{
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px;
+    width: 100% !important;
+    min-width: 0 !important;
+    padding: 0 12px !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+  }
+
+  .logo-container{
+    flex: 0 0 auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .headerlogo{
+    width: 52px !important;
+    height: 52px !important;
+    object-fit: contain !important;
+    display: block !important;
+  }
+
+  .title-container{
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+  }
+
+  .welcome{
+    margin: 0 0 2px 0 !important;
+    font-size: 10px !important;
+    line-height: 1.2 !important;
+    letter-spacing: 2px !important;
+  }
+
+  .system-title{
+    margin: 0 !important;
+    font-size: 18px !important;
+    line-height: 1.15 !important;
+    word-break: break-word !important;
+  }
+
+  .sub-text{
+    margin: 3px 0 0 0 !important;
+    font-size: 11px !important;
+    line-height: 1.3 !important;
+    word-break: break-word !important;
+  }
+
+  /* =========================
+     NAV FIX
+     Ito yung main fix sa slide issue
+  ========================= */
+  .nav-menu{
+    display: block !important;
+    width: 100vw !important;
+    max-width: 100vw !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+    position: relative !important;
+    left: 0 !important;
+    right: auto !important;
+    transform: none !important;
+  }
+
+  .nav-menu::-webkit-scrollbar{
+    display: none !important;
+  }
+
+  .nav-menu ul{
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    width: max-content !important;
+    min-width: max-content !important;
+    list-style: none !important;
+    margin: 0 !important;
+    padding: 0 4px !important;
+    gap: 8px !important;
+    box-sizing: border-box !important;
+    position: relative !important;
+    left: 0 !important;
+    right: auto !important;
+    transform: none !important;
+  }
+
+  .nav-menu li{
+    flex: 0 0 auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    position: static !important;
+    left: auto !important;
+    right: auto !important;
+    transform: none !important;
+  }
+
+  .nav-menu a{
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    white-space: nowrap !important;
+    margin: 0 !important;
+    padding: 10px 12px !important;
+    font-size: 13px !important;
+    line-height: 1.2 !important;
+    border-radius: 999px !important;
+    position: static !important;
+    left: auto !important;
+    right: auto !important;
+    transform: none !important;
+  }
+
+  /* =========================
+     RIGHT HEADER AREA
+  ========================= */
+  .header-right-area{
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    flex-wrap: nowrap !important;
+    gap: 10px !important;
+    width: 100% !important;
+    padding: 0 12px !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  /* IMPORTANT:
+     wag lagyan ng display:flex !important dito
+     para JS pa rin ang masunod sa show/hide */
+  .auth-buttons{
+    width: 100% !important;
+    gap: 10px !important;
+  }
+
+  .auth-buttons .auth-btn{
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    text-align: center !important;
+    padding: 10px 12px !important;
+    font-size: 13px !important;
+  }
+
+  /* IMPORTANT:
+     wag lagyan ng display:flex !important dito
+     para hindi sabay lumabas sa login/register */
+  .user-info{
+    width: auto !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    display: flex;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    flex-wrap: nowrap !important;
+    gap: 10px !important;
+  }
+
+  .user-name{
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    font-size: 13px !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    word-break: normal !important;
+    text-align: left !important;
+  }
+
+  .user-pic{
+    width: 44px !important;
+    height: 44px !important;
+    object-fit: cover !important;
+    flex: 0 0 auto !important;
+    border-radius: 50% !important;
+  }
+
+  .header-logout-btn{
+    padding: 8px 12px !important;
+    font-size: 12px !important;
+    white-space: nowrap !important;
+    flex: 0 0 auto !important;
+  }
+
+  .header-notification{
+    position: relative !important;
+    margin-left: 0 !important;
+    order: 0 !important;
+    align-self: center !important;
+    flex: 0 0 auto !important;
+  }
+
+  .notif-bell-btn{
+    width: 40px !important;
+    height: 40px !important;
+  }
+
+  .notif-dropdown{
+    width: min(92vw, 340px) !important;
+    right: 0 !important;
+    left: auto !important;
+  }
+}
+
+@media (max-width: 600px){
+
+  .header-content{
+    padding: 10px 0 !important;
+    gap: 10px !important;
+  }
+
+  .left-header-group{
+    align-items: flex-start !important;
+    padding: 0 10px !important;
+  }
+
+  .header-right-area{
+    padding: 0 10px !important;
+    gap: 8px !important;
+  }
+
+  .headerlogo{
+    width: 46px !important;
+    height: 46px !important;
+  }
+
+  .system-title{
+    font-size: 15px !important;
+  }
+
+  .sub-text{
+    font-size: 10px !important;
+  }
+
+  .nav-menu{
+    width: 100% !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    scrollbar-width: none !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+
+  .nav-menu::-webkit-scrollbar{
+    display: none !important;
+  }
+
+  .nav-menu ul{
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    width: max-content !important;
+    min-width: max-content !important;
+    list-style: none !important;
+    margin: 0 !important;
+    padding: 0 6px !important;
+    gap: 6px !important;
+  }
+
+  .nav-menu li{
+    flex: 0 0 auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .nav-menu a{
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    white-space: nowrap !important;
+    padding: 7px 10px !important;
+    font-size: 11px !important;
+    line-height: 1.2 !important;
+    font-weight: 700 !important;
+    border-radius: 8px !important;
+    min-height: auto !important;
+  }
+
+  .nav-menu a.active{
+    padding-bottom: 8px !important;
+  }
+
+  .auth-buttons .auth-btn{
+    font-size: 12px !important;
+    padding: 9px 10px !important;
+  }
+
+  .user-name{
+    font-size: 12px !important;
+  }
+
+  .user-pic{
+    width: 40px !important;
+    height: 40px !important;
+  }
+
+  .header-logout-btn{
+    padding: 7px 10px !important;
+    font-size: 11px !important;
+  }
+}

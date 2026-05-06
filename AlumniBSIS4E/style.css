@@ -1,0 +1,312 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Segoe UI",Arial,sans-serif;
+}
+
+/* ================= HEADER ================= */
+
+.main-header{
+    width:100%;
+    background:linear-gradient(90deg,#1f5f2c 0%,#167a3d 60%,#0b6b3a 100%);
+    padding:10px 40px;
+    color:#fff;
+    position:relative;
+    z-index:999;
+}
+
+.header-content{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.left-header-group{
+    display:flex;
+    align-items:center;
+    gap:14px;
+}
+
+.headerlogo{
+    width:65px;
+    height:65px;
+    object-fit:cover;
+    border-radius:50%;
+    background:#fff;
+}
+
+.title-container{
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+}
+
+.welcome{
+    font-size:11px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    opacity:.9;
+}
+
+.system-title{
+    font-size:20px;
+    font-weight:700;
+}
+
+.sub-text{
+    font-size:11px;
+    letter-spacing:1.5px;
+    opacity:.85;
+}
+
+/* NAV */
+
+.nav-menu ul{
+    display:flex;
+    align-items:center;
+    gap:34px;
+    list-style:none;
+}
+
+.nav-menu a{
+    color:#fff;
+    text-decoration:none;
+    font-weight:600;
+    font-size:14px;
+    position:relative;
+    padding-bottom:6px;
+}
+
+.nav-menu a::after{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:0;
+    width:0%;
+    height:2px;
+    background:#fff;
+    transition:.25s;
+}
+
+.nav-menu a:hover::after,
+.nav-menu a.active::after{
+    width:100%;
+}
+
+/* BUTTONS */
+
+.auth-buttons{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.auth-btn{
+    padding:8px 18px;
+    border-radius:8px;
+    font-weight:600;
+    cursor:pointer;
+    border:none;
+    background:#fff;
+    color:#14532d;
+}
+
+.auth-btn.register{
+    background:#22c55e;
+    color:#fff;
+}
+
+.auth-btn.register:hover{
+    background:#16a34a;
+}
+
+/* USER */
+
+.user-info{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.user-pic{
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    object-fit:cover;
+    border:2px solid rgba(255,255,255,.7);
+}
+
+.header-logout-btn{
+    padding:6px 14px;
+    border-radius:6px;
+    border:1px solid rgba(255,255,255,.7);
+    background:transparent;
+    color:#fff;
+    cursor:pointer;
+}
+
+/* ================= HERO ================= */
+
+.hero-section{
+    width:100%;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    position:relative;
+    overflow:hidden;
+    isolation:isolate;
+
+    background:
+        radial-gradient(1200px 700px at 80% 60%,rgba(28,220,160,.18),transparent 60%),
+        radial-gradient(900px 600px at 15% 30%,rgba(10,90,50,.28),transparent 60%),
+        linear-gradient(135deg,#0b6b3a 0%,#0f7c3a 45%,#0a5d32 100%);
+}
+
+/* CURVE — UNTOUCHED */
+.hero-section::before{
+    content:"";
+    position:absolute;
+    left:-14%;
+    top:50%;
+    transform:translateY(-50%);
+    width:64%;
+    height:140%;
+    background:#fff;
+    border-radius:0 50% 50% 0;
+    z-index:1;
+}
+
+/* ✅ ONLY CHANGE IS HERE */
+.hero-left{
+    width:55%;
+    padding:120px 80px;
+    margin-left:-40px; /* <<< TEXT MOVED LEFT */
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    position:relative;
+    z-index:3;
+    transform: translateX(-50px);
+}
+
+/* TEXT */
+
+.hero-title{
+    font-size:64px;
+    font-weight:900;
+    line-height:1.05;
+    margin-bottom:16px;
+    text-transform:uppercase;
+    color:#141414;
+}
+
+.hero-text{
+    font-size:14px;
+    color:#4a4a4a;
+    line-height:1.7;
+    margin-bottom:22px;
+    max-width:540px;
+}
+
+/* ================= FLOATING ICONS ================= */
+
+.float-icon{
+    position:absolute;
+    z-index:2;
+    pointer-events:none;
+    color:rgba(255,255,255,.75);
+    filter:drop-shadow(0 12px 18px rgba(0,0,0,.16));
+}
+
+@keyframes drift1{
+    0%,100%{ transform:translate(0,0) rotate(-6deg); }
+    50%{ transform:translate(-14px,12px) rotate(8deg); }
+}
+
+@keyframes drift2{
+    0%,100%{ transform:translate(0,0) rotate(6deg); }
+    50%{ transform:translate(14px,-16px) rotate(-8deg); }
+}
+
+@keyframes drift3{
+    0%,100%{ transform:translate(0,0) rotate(-2deg); }
+    50%{ transform:translate(-10px,-12px) rotate(10deg); }
+}
+
+/* SCATTERED RIGHT SIDE */
+
+.i1{ right:12%; top:10%; font-size:46px; opacity:.55; animation:drift1 8s infinite; }
+.i2{ right:26%; top:18%; font-size:34px; opacity:.45; animation:drift2 10s infinite; }
+.i3{ right:40%; top:9%; font-size:26px; opacity:.30; animation:drift3 12s infinite; }
+.i4{ right:8%; top:22%; font-size:30px; opacity:.35; animation:drift1 11s infinite; }
+
+.i5{ right:18%; top:36%; font-size:40px; opacity:.50; animation:drift2 9s infinite; }
+.i6{ right:33%; top:44%; font-size:24px; opacity:.25; animation:drift3 13s infinite; }
+.i7{ right:10%; top:50%; font-size:32px; opacity:.38; animation:drift1 12s infinite; }
+.i8{ right:24%; top:58%; font-size:36px; opacity:.48; animation:drift2 10s infinite; }
+
+.i9{ right:42%; top:56%; font-size:22px; opacity:.22; animation:drift3 14s infinite; }
+.i10{ right:12%; bottom:12%; font-size:44px; opacity:.55; animation:drift3 12s infinite; }
+.i11{ right:28%; bottom:18%; font-size:30px; opacity:.40; animation:drift2 11s infinite; }
+.i12{ right:42%; bottom:10%; font-size:24px; opacity:.24; animation:drift1 13s infinite; }
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:1100px){
+    .hero-left{
+        width:60%;
+        padding:90px 40px;
+        margin-left:-20px;
+    }
+
+    .hero-title{
+        font-size:46px;
+    }
+}
+
+@media(max-width:900px){
+    .hero-section{
+        flex-direction:column;
+        align-items:flex-start;
+        padding-top:30px;
+    }
+
+    .hero-left{
+        width:100%;
+        padding:120px 22px 40px;
+        margin-left:0;
+    }
+
+    .hero-title{
+        font-size:38px;
+    }
+}
+
+
+/* ================= PAGE TRANSITION (MAIN CONTENT) ================= */
+
+/* main wrapper should allow animation */
+#main-content{
+  position: relative;
+}
+
+/* exit animation */
+.page-exit{
+  animation: pageOut .18s ease forwards;
+}
+
+/* enter animation */
+.page-enter{
+  animation: pageIn .22s ease forwards;
+}
+
+@keyframes pageOut{
+  from{ opacity:1; transform: translateY(0); }
+  to  { opacity:0; transform: translateY(10px); }
+}
+
+@keyframes pageIn{
+  from{ opacity:0; transform: translateY(14px); }
+  to  { opacity:1; transform: translateY(0); }
+}

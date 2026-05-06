@@ -1,0 +1,472 @@
+/* =========================================
+   ALUMNI INSIGHTS — PRO UI
+   File: insights.css
+   Works with your existing HTML classes:
+   .insights-wrapper, .insights-topbar, .create-insight-btn,
+   .insight-form-card, #postForm, .insights-controls,
+   .insights-search, .insights-filter, .filter-btn,
+   .insights-grid, .insight-card, .insight-image, .insight-content,
+   .insight-header, .avatar, .title, .company, .description, .insight-tag,
+   #emptyBox
+========================================= */
+
+:root{
+  --ink: #102015;
+  --muted: rgba(16,32,21,0.65);
+  --line: rgba(23,85,21,0.12);
+
+  --green: #175515;
+  --green-2: #038014;
+
+  --paper: #f7f4ec;
+  --panel: rgba(255,255,255,0.75);
+  --panel-solid: #ffffff;
+
+  --shadow: 0 18px 45px rgba(0,0,0,0.12);
+  --shadow-soft: 0 10px 25px rgba(0,0,0,0.10);
+
+  --r-xl: 18px;
+  --r-lg: 14px;
+  --r-md: 12px;
+}
+
+/* Page wrapper background */
+.insights-wrapper{
+  position: relative;
+  padding: 24px 26px 34px;
+  background: var(--paper);
+  min-height: calc(100vh - 140px);
+  overflow: hidden;
+}
+
+/* soft texture */
+.insights-wrapper::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(1200px 600px at 18% 0%, rgba(23,85,21,0.10), transparent 60%),
+    radial-gradient(900px 520px at 95% 10%, rgba(200,168,93,0.10), transparent 60%),
+    repeating-linear-gradient(
+      45deg,
+      rgba(0,0,0,0.012) 0px,
+      rgba(0,0,0,0.012) 2px,
+      transparent 2px,
+      transparent 12px
+    );
+  pointer-events:none;
+  z-index:0;
+}
+
+.insights-wrapper *{
+  position: relative;
+  z-index: 1;
+}
+
+/* Topbar */
+.insights-topbar{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:16px;
+  padding: 18px 18px;
+  border-radius: var(--r-xl);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-soft);
+  backdrop-filter: blur(6px);
+  margin-bottom: 16px;
+}
+
+.insights-topbar h2{
+  margin: 0;
+  font-size: 26px;
+  color: var(--ink);
+  font-weight: 900;
+  letter-spacing: 0.2px;
+}
+
+.insights-topbar p{
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+/* Create button */
+.create-insight-btn{
+  border: none;
+  cursor: pointer;
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: var(--green);
+  color: #fff;
+  font-weight: 800;
+  font-size: 13px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  box-shadow: 0 12px 24px rgba(23,85,21,0.20);
+  transition: transform 0.18s ease, filter 0.18s ease;
+}
+
+.create-insight-btn:hover{
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+}
+
+.create-insight-btn:active{
+  transform: translateY(0px);
+}
+
+/* Create form card */
+.insight-form-card{
+  margin: 14px 0 16px;
+  padding: 16px;
+  border-radius: var(--r-xl);
+  background: rgba(255,255,255,0.90);
+  border: 1px solid rgba(23,85,21,0.14);
+  box-shadow: var(--shadow-soft);
+}
+
+/* form inputs */
+#postForm input[type="text"],
+#postForm select,
+#postForm textarea{
+  width: 100%;
+  border: 1px solid rgba(23,85,21,0.18);
+  background: #fff;
+  border-radius: 12px;
+  padding: 12px 12px;
+  font-size: 14px;
+  outline: none;
+  color: var(--ink);
+  transition: box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+#postForm textarea{
+  resize: vertical;
+  min-height: 120px;
+}
+
+#postForm input[type="text"]:focus,
+#postForm select:focus,
+#postForm textarea:focus{
+  border-color: rgba(3,128,20,0.55);
+  box-shadow: 0 0 0 4px rgba(3,128,20,0.12);
+}
+
+#postForm input[type="file"]{
+  width: 100%;
+  padding: 10px 0 0;
+  font-size: 13px;
+  color: rgba(16,32,21,0.75);
+}
+
+/* top row */
+#postForm .form-row{
+  display:grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+/* Publish button */
+.publish-btn{
+  margin-top: 12px;
+  width: 100%;
+  border: none;
+  cursor: pointer;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--green-2);
+  color: #fff;
+  font-weight: 900;
+  letter-spacing: 0.3px;
+  transition: transform 0.18s ease, filter 0.18s ease;
+}
+
+.publish-btn:hover{
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+}
+.publish-btn:active{
+  transform: translateY(0px);
+}
+
+/* Controls row */
+.insights-controls{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 14px;
+  border-radius: var(--r-xl);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  box-shadow: 0 10px 22px rgba(0,0,0,0.08);
+  margin-bottom: 16px;
+}
+
+/* search */
+.insights-search{
+  display:flex;
+  align-items:center;
+  gap: 10px;
+  border: 1px solid rgba(23,85,21,0.18);
+  background: rgba(255,255,255,0.92);
+  border-radius: 999px;
+  padding: 10px 12px;
+  min-width: 280px;
+  flex: 1;
+}
+
+.insights-search i{
+  color: rgba(23,85,21,0.70);
+}
+
+#insights-search-input{
+  border: none;
+  outline: none;
+  width: 100%;
+  background: transparent;
+  font-size: 14px;
+  color: var(--ink);
+}
+
+#insights-search-input::placeholder{
+  color: rgba(16,32,21,0.55);
+}
+
+/* filter pills */
+.insights-filter{
+  display:flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.filter-btn{
+  border: 1px solid rgba(23,85,21,0.18);
+  background: rgba(255,255,255,0.85);
+  color: rgba(16,32,21,0.85);
+  cursor:pointer;
+  padding: 9px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 800;
+  transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+
+.filter-btn:hover{
+  transform: translateY(-1px);
+  border-color: rgba(23,85,21,0.35);
+}
+
+.filter-btn.active{
+  background: rgba(23,85,21,0.12);
+  border-color: rgba(23,85,21,0.40);
+  color: var(--green);
+}
+
+/* Empty state */
+.empty-box{
+  margin-top: 16px;
+  text-align:center;
+  padding: 30px 16px;
+  background: rgba(255,255,255,0.75);
+  border: 1px dashed rgba(23,85,21,0.22);
+  border-radius: var(--r-xl);
+  color: var(--muted);
+  box-shadow: 0 10px 22px rgba(0,0,0,0.06);
+}
+
+.empty-box i{
+  font-size: 40px;
+  color: rgba(23,85,21,0.75);
+  margin-bottom: 10px;
+}
+
+.empty-box h3{
+  margin: 6px 0 6px;
+  color: var(--ink);
+  font-weight: 900;
+}
+
+/* Grid of insight cards */
+.insights-grid{
+  display:grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 16px;
+}
+
+/* Card */
+.insight-card{
+  border-radius: var(--r-xl);
+  overflow:hidden;
+  background: rgba(255,255,255,0.92);
+  border: 1px solid rgba(23,85,21,0.12);
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+  display:flex;
+  flex-direction: column;
+  min-height: 360px;
+}
+
+.insight-card:hover{
+  transform: translateY(-6px);
+  box-shadow: var(--shadow);
+  border-color: rgba(23,85,21,0.25);
+}
+
+/* Image */
+.insight-image{
+  position: relative;
+  height: 180px;
+  overflow:hidden;
+  background: linear-gradient(135deg, rgba(23,85,21,0.10), rgba(200,168,93,0.08));
+}
+
+.insight-image img{
+  width:100%;
+  height:100%;
+  object-fit: cover;
+  display:block;
+  transform: scale(1.02);
+  transition: transform 0.35s ease;
+}
+
+.insight-card:hover .insight-image img{
+  transform: scale(1.07);
+}
+
+/* soft highlight */
+.insight-image::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background: radial-gradient(600px 220px at 50% 0%, rgba(255,255,255,0.35), transparent 60%);
+  pointer-events:none;
+}
+
+/* Content */
+.insight-content{
+  padding: 14px 14px 16px;
+  display:flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Header: avatar + meta */
+.insight-header{
+  display:flex;
+  align-items:center;
+  gap: 10px;
+}
+
+.insight-header .avatar{
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(23,85,21,0.18);
+  background: #fff;
+}
+
+.insight-header .name{
+  font-weight: 900;
+  color: var(--ink);
+  font-size: 13px;
+}
+
+.insight-header .date{
+  font-size: 12px;
+  color: rgba(16,32,21,0.55);
+  margin-top: 2px;
+}
+
+/* Title + company */
+.insight-content .title{
+  margin: 2px 0 0;
+  font-size: 16px;
+  font-weight: 900;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+.insight-content .company{
+  display:inline-flex;
+  width: fit-content;
+  max-width: 100%;
+  font-size: 12px;
+  color: rgba(16,32,21,0.75);
+  border: 1px solid rgba(23,85,21,0.16);
+  background: rgba(23,85,21,0.06);
+  padding: 6px 10px;
+  border-radius: 999px;
+}
+
+/* Description (clamp) */
+.insight-content .description{
+  margin: 0;
+  color: rgba(16,32,21,0.78);
+  font-size: 13px;
+  line-height: 1.45;
+
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Tag */
+.insight-tag{
+  margin-top: auto;
+  width: fit-content;
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.4px;
+  border: 1px solid rgba(16,32,21,0.10);
+}
+
+/* Type colors (no hard colors, still aligned with green) */
+.insight-tag.success{
+  background: rgba(3,128,20,0.10);
+  color: #0f4f18;
+  border-color: rgba(3,128,20,0.20);
+}
+.insight-tag.achievement{
+  background: rgba(200,168,93,0.16);
+  color: #6b4f18;
+  border-color: rgba(200,168,93,0.35);
+}
+.insight-tag.job{
+  background: rgba(23,85,21,0.10);
+  color: var(--green);
+  border-color: rgba(23,85,21,0.20);
+}
+
+/* Responsive */
+@media (max-width: 900px){
+  .insights-topbar{
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  #postForm .form-row{
+    grid-template-columns: 1fr;
+  }
+  .insights-search{
+    min-width: 220px;
+  }
+}
+
+@media (max-width: 520px){
+  .insights-wrapper{
+    padding: 18px 14px 24px;
+  }
+  .insight-image{
+    height: 165px;
+  }
+}

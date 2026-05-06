@@ -1,0 +1,235 @@
+
+/* --- MAKE FOOTER STICK TO BOTTOM --- */
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* This wrapper will hold ALL page content (if you use it) */
+.page-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* MAIN FOOTER */
+.footer {
+  width: 100%;
+  background: #0F3C1D; /* your green */
+  background: linear-gradient(180deg, #114723 0%, #0F3C1D 60%, #0B2F15 100%);
+  color: #ffffff;
+  font-family: "Segoe UI", Arial, sans-serif;
+  padding: 40px 0 0 0;
+  border-top: 1px solid rgba(255,255,255,0.10);
+}
+
+/* GRID LAYOUT */
+.footer-container {
+  width: 90%;
+  max-width: 1500px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 240px 1fr 1fr 1.5fr 1.7fr;
+  gap: 40px;
+  align-items: flex-start;
+}
+
+
+.footer-logo {
+  width: 190px;
+  height: 190px;
+  background: #ffffff;          /* ✅ white circle */
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 14px 30px rgba(0,0,0,0.22);
+  border: 1px solid rgba(0,0,0,0.05);
+  overflow: hidden;
+}
+
+.footer-logo img {
+  width: 78%;
+  height: 78%;
+  object-fit: contain;
+  background: transparent;       /* ✅ keep logo visible */
+  display: block;
+}
+
+/* SECTIONS */
+.footer-section h3,
+.footer-form label {
+  font-size: 14px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin: 8px 0 14px 0;
+  position: relative;
+  padding-bottom: 10px;
+}
+
+.footer-section h3::after,
+.footer-form label::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 42px;
+  height: 2px;
+  background: rgba(255,255,255,0.75);
+}
+
+/* LISTS */
+.footer-section ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-section ul li {
+  margin: 10px 0;
+  font-size: 13.5px;
+  color: rgba(255,255,255,0.88);
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  line-height: 1.35;
+}
+
+.footer-section ul li i {
+  margin-top: 2px;
+  color: rgba(255,255,255,0.90);
+}
+
+/* LINKS */
+.footer a {
+  color: rgba(255,255,255,0.92);
+  text-decoration: none;
+}
+
+.footer a:hover {
+  text-decoration: underline;
+}
+
+/* FB BUTTON */
+.fb-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.18);
+  background: rgba(255,255,255,0.08);
+  transition: 0.2s ease;
+}
+
+.fb-link:hover {
+  background: rgba(255,255,255,0.14);
+  border-color: rgba(255,255,255,0.28);
+  text-decoration: none;
+}
+
+/* FORM BOX */
+.footer-form {
+  border: 1px solid rgba(255,255,255,0.14);
+  background: rgba(255,255,255,0.06);
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.footer-form form {
+  width: 100%;
+}
+
+.footer-form textarea {
+  width: 100%;
+  height: 92px;
+  resize: none;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.18);
+  background: rgba(10, 25, 15, 0.25);
+  color: #ffffff;
+  padding: 10px 12px;
+  outline: none;
+  font-size: 13.5px;
+}
+
+.footer-form textarea::placeholder {
+  color: rgba(255,255,255,0.65);
+}
+
+/* ✅ SUBMIT BUTTON: SOLID WHITE */
+.footer-submit {
+  width: 100%;
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: none;
+  background: #ffffff;         /* ✅ solid white */
+  color: #0F3C1D;              /* green text */
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.footer-submit:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.18);
+  background: #f4f4f4;
+}
+
+/* FOOTER BOTTOM */
+.footer-bottom {
+  margin-top: 28px;
+  padding: 16px 0;
+  text-align: center;
+  font-size: 12.5px;
+  color: rgba(255,255,255,0.75);
+  border-top: 1px solid rgba(255,255,255,0.12);
+}
+
+/* ===============================
+   RESPONSIVE
+================================= */
+@media (max-width: 1100px) {
+  .footer-container {
+    grid-template-columns: 220px 1fr 1fr;
+    gap: 26px;
+  }
+
+  .footer-logo {
+    width: 170px;
+    height: 170px;
+  }
+}
+
+@media (max-width: 780px) {
+  .footer-container {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .footer-logo {
+    margin: 0 auto;
+  }
+
+  .footer-section h3::after,
+  .footer-form label::after {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .footer-section h3,
+  .footer-form label {
+    text-align: center;
+  }
+
+  .footer-section ul li {
+    justify-content: center;
+  }
+}

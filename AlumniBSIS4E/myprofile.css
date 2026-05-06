@@ -1,0 +1,361 @@
+.my-profile-container{
+  max-width: 1300px;
+  margin: 30px auto;
+  padding: 10px 18px 30px;
+}
+
+/* TITLE */
+.my-profile-container h2{
+  text-align:center;
+  margin: 0 0 16px;
+  font-size: 32px;
+  font-weight: 900;
+  letter-spacing: .5px;
+  color:#175515;
+}
+
+/* ================= TABS ================= */
+.tab-header{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  margin-bottom:20px;
+}
+
+.tab-header .tab{
+  border:1px solid rgba(23,85,21,.18);
+  background:#fff;
+  color:#175515;
+  padding:10px 18px;
+  border-radius:10px;
+  font-weight:800;
+  font-size:13px;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.tab-header .tab.active{
+  background:#175515;
+  color:#fff;
+}
+
+.tab-header .tab:hover{
+  transform:translateY(-2px);
+}
+
+/* ================= MAIN CARD ================= */
+.profile-card{
+  width:100%;
+  background:#fff;
+  border-radius:18px;
+  box-shadow:0 18px 45px rgba(0,0,0,.10);
+  border:1px solid rgba(0,0,0,.05);
+
+  height:calc(100vh - 170px);
+  overflow:hidden;
+}
+
+/* wrapper */
+#profile-view-section{
+  width:100%;
+  height:100%;
+  padding:20px;
+}
+
+/* FLEX LAYOUT */
+.profile-view-center{
+  display:flex;
+  height:100%;
+  gap:18px;
+}
+
+/* ================= LEFT PANEL ================= */
+.profile-left{
+  width:280px;
+  min-width:280px;
+  height:100%;
+  background:linear-gradient(180deg, rgba(23,85,21,.06), rgba(23,85,21,.02));
+  border-radius:16px;
+  padding:22px 18px;
+  text-align:center;
+}
+
+#profile-pic-img{
+  width:160px !important;
+  height:160px !important;
+  border-radius:50%;
+  object-fit:cover;
+  border:6px solid #fff;
+  box-shadow:0 20px 35px rgba(0,0,0,.18);
+}
+
+#upload-photo-btn{
+  display:inline-block;
+  margin-top:12px;
+  padding:9px 14px;
+  border-radius:10px;
+  background:#e8f3ea;
+  color:#175515;
+  font-weight:800;
+  text-decoration:none;
+  transition:.2s;
+}
+
+#upload-photo-btn:hover{
+  background:#d7eadb;
+}
+
+/* ================= RIGHT PANEL ================= */
+.profile-right{
+  flex:1;
+  height:100%;
+  overflow:hidden;
+  padding-right:6px;
+
+  /* ✅ 2 columns aligned like a table */
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap:14px;
+  row-gap:10px;
+  align-content:start;
+
+  /* ✅ IMPORTANT so it fills by row and aligns */
+  grid-auto-flow: row;
+}
+
+/* Edit button full width at top */
+.profile-right #open-edit-form{
+  grid-column:1 / -1;
+  justify-self:end;
+  margin-bottom:6px;
+
+  background:#175515 !important;
+  color:#fff !important;
+  border:none !important;
+  border-radius:10px !important;
+  padding:10px 16px !important;
+  font-weight:900 !important;
+  box-shadow:0 10px 25px rgba(0,0,0,.15);
+}
+
+.profile-right #open-edit-form:hover{
+  transform:translateY(-2px);
+}
+
+/* Info cards */
+.profile-right p{
+  margin:0;
+  padding:10px 12px;
+  border-radius:12px;
+  display:grid;
+  grid-template-columns:170px 1fr;
+  gap:10px;
+  align-items:center;
+  border:1px solid rgba(0,0,0,.05);
+  background:#fff;
+}
+
+.profile-right strong{
+  color:#175515;
+  font-size:12px;
+  font-weight:900;
+  letter-spacing:.3px;
+}
+
+.profile-right span{
+  font-weight:600;
+  color:#222;
+}
+
+/* Remove hr lines */
+.profile-right hr{ display:none; }
+
+/* ================= PERFECT ALIGNMENT (ROW CONTROL) =================
+   Left = Personal/School (rows 1–7)
+   Right = Job/Company (rows 1–8)
+   We place each <p> into row number so they start same top level.
+*/
+
+/* PERSONAL/SCHOOL */
+.profile-right p:nth-of-type(1){ grid-column:1; grid-row:2; } /* NAME */
+.profile-right p:nth-of-type(2){ grid-column:1; grid-row:3; } /* EMAIL */
+.profile-right p:nth-of-type(3){ grid-column:1; grid-row:4; } /* PHONE */
+.profile-right p:nth-of-type(4){ grid-column:1; grid-row:5; } /* ADDRESS */
+.profile-right p:nth-of-type(5){ grid-column:1; grid-row:6; } /* PROGRAM */
+.profile-right p:nth-of-type(6){ grid-column:1; grid-row:7; } /* YEAR */
+.profile-right p:nth-of-type(7){ grid-column:1; grid-row:8; } /* CAMPUS */
+
+/* JOB/COMPANY (STARTS SAME ROW AS NAME) */
+.profile-right p:nth-of-type(8){  grid-column:2; grid-row:2; } /* COMPANY */
+.profile-right p:nth-of-type(9){  grid-column:2; grid-row:3; } /* COMPANY ADDRESS */
+.profile-right p:nth-of-type(10){ grid-column:2; grid-row:4; } /* DATE STARTED */
+.profile-right p:nth-of-type(11){ grid-column:2; grid-row:5; } /* EMPLOYMENT STATUS */
+.profile-right p:nth-of-type(12){ grid-column:2; grid-row:6; } /* POSITION/ROLE */
+.profile-right p:nth-of-type(13){ grid-column:2; grid-row:7; } /* JOB TITLE */
+.profile-right p:nth-of-type(14){ grid-column:2; grid-row:8; } /* EXPERIENCE */
+.profile-right p:nth-of-type(15){ grid-column:2; grid-row:9; } /* SALARY */
+
+/* Post button bottom full width */
+#publish-profile-btn{
+  grid-column:1 / -1;
+  grid-row: 10;
+  justify-self:flex-start;
+  margin-top:10px;
+  border-radius:12px !important;
+  padding:12px 18px !important;
+  font-weight:900 !important;
+  box-shadow:0 12px 30px rgba(0,0,0,.15);
+}
+
+#publish-profile-btn:hover{
+  transform:translateY(-2px);
+}
+
+/* ================= CHANGE PASSWORD ================= */
+#change-password-section{
+  height:100%;
+  overflow:auto;
+  padding:26px !important;
+}
+
+.pass-wrap input{
+  width:100%;
+  padding:12px;
+  border-radius:12px;
+  border:1px solid rgba(0,0,0,.15);
+}
+
+.pass-wrap input:focus{
+  border-color:#175515;
+  box-shadow:0 0 0 4px rgba(23,85,21,.12);
+}
+
+/* ================= EDIT POPUP ================= */
+.edit-popup{
+  position:fixed;
+  inset:0;
+  display:none;
+  justify-content:center;
+  align-items:center;
+  background:rgba(0,0,0,.45);
+  z-index:9999;
+}
+
+.edit-popup.show{ display:flex; }
+
+.edit-popup-content{
+  width:min(1000px,92vw);
+  max-height:85vh;
+  overflow:auto;
+  background:#fff;
+  border-radius:18px;
+  padding:26px;
+}
+
+.edit-form-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+}
+
+.edit-form-grid input,
+.edit-form-grid select{
+  width:100%;
+  padding:11px;
+  border-radius:12px;
+  border:1px solid rgba(0,0,0,.15);
+}
+
+.edit-buttons-row{
+  display:flex;
+  justify-content:flex-end;
+  align-items:center;
+  gap:12px;
+  margin-top:18px;
+  padding-top:10px;
+}
+
+/* ✅ FIX: Save/Cancel buttons styling (ONLY inside edit popup row) */
+.edit-buttons-row .btn{
+  min-width:140px;
+  padding:12px 18px;
+  border:none;
+  border-radius:8px;
+  font-size:14px;
+  font-weight:900;
+  cursor:pointer;
+  line-height:1;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 6px 14px rgba(0,0,0,.12);
+  transition:transform .08s ease, opacity .15s ease;
+}
+
+.edit-buttons-row .btn:active{
+  transform:translateY(1px);
+}
+
+.btn.save{
+  background:#175515;
+  color:#fff;
+}
+
+.btn.cancel{
+  background:#e53935;
+  color:#fff;
+}
+
+.btn.cancel:hover{
+  background:#c62828;
+  transform:translateY(-2px);
+}
+
+.edit-buttons-row .btn:hover{
+  opacity:.92;
+}
+
+/* ================= MOBILE ================= */
+@media (max-width: 980px){
+
+  .profile-card{ height:auto; }
+
+  .profile-view-center{ flex-direction:column; }
+
+  .profile-left{
+    width:100%;
+    min-width:0;
+    height:auto;
+  }
+
+  .profile-right{
+    display:block;
+    overflow:visible;
+    height:auto;
+  }
+
+  .profile-right p{
+    grid-template-columns:1fr;
+  }
+
+  .profile-right #open-edit-form{
+    width:100%;
+    justify-self:stretch;
+    margin-bottom:10px;
+  }
+
+  #publish-profile-btn{ width:100%; }
+
+  .edit-form-grid{ grid-template-columns:1fr; }
+
+  /* ✅ Mobile buttons stack nicely */
+  .edit-buttons-row{
+    justify-content:center;
+    flex-direction:column;
+    gap:10px;
+  }
+  .edit-buttons-row .btn{
+    width:100%;
+    min-width:0;
+  }
+}
